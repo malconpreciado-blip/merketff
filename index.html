@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MerketFF – Compra y vende cuentas Free Fire</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:ital,wght@0,700;0,800;1,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root{--bg:#0b0b10;--s1:#14141b;--s2:#16161d;--bd:#2a2a33;--tx:#f2f2f5;--mu:#a8a8b4;--mu2:#8a8a96;--red:#e3262f;--red2:#ff4d55;--yel:#ffc21a;--grn:#4ade80;--grnbg:#0f1a12;--grnbd:#1f3a26;--redbg:#1c0b0d;--redbd:#5a1518}
+*{box-sizing:border-box}
+html,body{margin:0;background:#050507;color:var(--tx);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--red2);text-decoration:none}
+button,input,select,textarea{font-family:inherit;font-size:14px}
+button{cursor:pointer}
+input,select,textarea{width:100%;background:var(--s1);border:1px solid var(--bd);color:var(--tx);border-radius:12px;padding:12px 14px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--red)}
+input::placeholder,textarea::placeholder{color:#7a7a86}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600;color:#c9c9d3}
+.app{max-width:1100px;margin:0 auto;min-height:100vh;background:var(--bg);padding-bottom:90px;position:relative}
+.demo{background:var(--yel);color:#1a1400;font-size:12px;font-weight:600;padding:8px 14px;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.demo button{background:#1a1400;color:var(--yel);border:0;border-radius:8px;padding:6px 10px;font-weight:700;font-size:12px}
+.brand{font-family:'Saira Condensed',sans-serif;font-weight:800;font-style:italic;letter-spacing:.5px;line-height:1}
+.brand span{color:#ff3b45}
+.head{padding:18px 16px 14px;background:radial-gradient(120% 90% at 50% 0%,#3a0a0e 0%,var(--bg) 70%)}
+.row{display:flex;align-items:center;gap:8px}
+.between{justify-content:space-between}
+.pills{display:flex;gap:3px;background:var(--s2);border:1px solid var(--bd);border-radius:999px;padding:3px}
+.pills button{border:0;border-radius:999px;padding:6px 10px;font-size:11px;font-weight:700;background:transparent;color:var(--mu)}
+.pills button.on{background:var(--red);color:#fff}
+.tag{font-size:12px;letter-spacing:3px;color:#b8b8c4;text-transform:uppercase;margin-top:10px}
+.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 54px;gap:8px;padding:0 16px}
+.qa{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px;background:var(--s2);border:1px solid var(--bd);border-radius:14px;color:var(--tx);font-size:12px;font-weight:600}
+.qa svg{stroke:#ff3b45}
+.qa.prof{background:var(--red);justify-content:center;border-color:var(--red)}
+.qa.prof svg{stroke:#fff}
+.badge{position:absolute;top:5px;right:8px;background:var(--red);color:#fff;font-size:10px;font-weight:700;border-radius:999px;min-width:18px;height:18px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.hero{margin:16px;padding:22px 18px;border-radius:18px;border:1px solid var(--redbd);background:linear-gradient(135deg,#1c0b0d 0%,#0e0e14 60%)}
+.hero h1{margin:0 0 10px;font-family:'Saira Condensed',sans-serif;font-weight:800;font-style:italic;font-size:38px;line-height:.95;text-transform:uppercase}
+.hero h1 span{color:var(--yel)}
+.hero p{margin:0 0 14px;font-size:14px;line-height:1.45;color:#c9c9d3;max-width:520px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid transparent;font-weight:700;font-size:14px;background:var(--red);color:#fff}
+.btn.ghost{background:transparent;border-color:#3a3a45;color:var(--tx)}
+.btn.yel{background:transparent;border-color:var(--yel);color:var(--yel)}
+.btn.grn{background:#16a34a}
+.btn.dang{background:transparent;border-color:var(--redbd);color:var(--red2)}
+.btn.sm{min-height:36px;padding:0 12px;font-size:12px;border-radius:9px}
+.btn.full{width:100%}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0 16px}
+.trust div{background:var(--s2);border:1px solid var(--bd);border-radius:12px;padding:10px 8px}
+.trust b{display:block;font-size:12px;color:var(--grn)}
+.trust small{font-size:11px;color:var(--mu)}
+.search{display:flex;gap:8px;padding:16px 16px 0}
+.search input{height:46px}
+.chips{display:flex;gap:8px;padding:12px 16px 0;overflow-x:auto;scrollbar-width:none}
+.chip{flex:none;height:38px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:600;background:var(--s2);border:1px solid var(--bd);color:#e2e2e8}
+.chip.on{background:var(--red);border-color:var(--red);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:10px;padding:0 16px}
+.card{background:var(--s1);border:1px solid var(--bd);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.ph{position:relative;height:150px;display:block;width:100%;border:0;padding:0;color:var(--tx);background-size:cover;background-position:center}
+.ph .lbl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;color:rgba(255,255,255,.55)}
+.ph .t{position:absolute;top:8px;left:8px;font-size:10px;font-weight:700;padding:3px 7px;border-radius:6px;text-transform:uppercase}
+.ph .n{position:absolute;bottom:8px;left:8px;background:rgba(0,0,0,.65);font-size:10px;font-weight:600;padding:3px 7px;border-radius:6px}
+.fav{position:absolute;top:6px;right:6px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center}
+.cb{padding:10px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cid{font-size:11px;color:var(--mu2)}
+.ct{font-size:13px;font-weight:600;line-height:1.3;min-height:34px}
+.price{font-family:'Saira Condensed',sans-serif;font-weight:800;font-size:22px;color:var(--red2);line-height:1}
+.ver{font-size:11px;color:var(--grn);font-weight:600}
+.sec{margin:16px;padding:16px;background:var(--s1);border:1px solid var(--bd);border-radius:16px}
+.sec h2{margin:0 0 12px;font-family:'Saira Condensed',sans-serif;font-weight:800;font-style:italic;font-size:24px;text-transform:uppercase}
+.step{display:flex;gap:12px;margin-bottom:10px}
+.step i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-size:13px;font-style:normal;display:flex;align-items:center;justify-content:center}
+.step b{display:block;font-size:14px}
+.step small{font-size:12px;color:var(--mu)}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#0e0e14;border-top:1px solid var(--bd)}
+.nav div{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));height:70px}
+.nav a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--mu);font-size:10px;font-weight:600}
+.nav a svg{stroke:var(--mu)}
+.nav a.on{color:#ff3b45}.nav a.on svg{stroke:#ff3b45}
+.nav .badge{top:8px;right:calc(50% - 22px)}
+.page{padding:16px;display:flex;flex-direction:column;gap:14px}
+.ptitle{display:flex;align-items:center;gap:12px}
+.ptitle h1{margin:0;font-family:'Saira Condensed',sans-serif;font-weight:800;font-style:italic;font-size:28px;text-transform:uppercase}
+.back{width:40px;height:40px;border-radius:12px;background:var(--s2);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;flex:none}
+.box{background:var(--s1);border:1px solid var(--bd);border-radius:14px;padding:14px}
+.ok{background:var(--grnbg);border:1px solid var(--grnbd);color:#b9e8c6;border-radius:12px;padding:12px;font-size:12px;line-height:1.45}
+.warn{background:var(--redbg);border:1px solid var(--redbd);color:#f3c2c5;border-radius:12px;padding:12px;font-size:12px;line-height:1.45}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.spec{background:var(--s1);border:1px solid var(--bd);border-radius:10px;padding:10px}
+.spec small{display:block;font-size:11px;color:var(--mu2)}
+.spec b{font-size:14px}
+.kv{display:flex;justify-content:space-between;font-size:13px;padding:3px 0}
+.kv span:first-child{color:var(--mu)}
+.st{display:inline-block;font-size:10px;font-weight:700;padding:3px 8px;border-radius:6px;text-transform:uppercase;letter-spacing:.3px}
+.list{display:flex;flex-direction:column;gap:10px}
+.li{display:flex;gap:12px;align-items:center;background:var(--s1);border:1px solid var(--bd);border-radius:14px;padding:12px;width:100%;text-align:left;color:var(--tx)}
+.thumb{width:56px;height:56px;border-radius:10px;flex:none;background-size:cover;background-position:center}
+.av{width:42px;height:42px;border-radius:50%;background:#2a2a33;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex:none}
+.muted{color:var(--mu);font-size:12px}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.empty{text-align:center;color:var(--mu);font-size:13px;padding:30px 10px}
+.stages{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.stages div{display:flex;flex-direction:column;gap:5px;font-size:10px;font-weight:600;color:var(--mu2)}
+.stages span{height:4px;border-radius:2px;background:#2a2a33}
+.stages .d{color:var(--red2)}.stages .d span{background:var(--red)}
+.msgs{display:flex;flex-direction:column;gap:10px;padding:6px 0}
+.m{max-width:80%;padding:10px 12px;font-size:14px;line-height:1.4;white-space:pre-wrap;word-break:break-word}
+.m small{display:block;font-size:10px;margin-top:4px;opacity:.7}
+.m.them{align-self:flex-start;background:#1c1c25;border-radius:14px 14px 14px 4px}
+.m.me{align-self:flex-end;background:var(--red);border-radius:14px 14px 4px 14px}
+.m.sys{align-self:center;text-align:center;max-width:92%;font-size:12px;background:var(--grnbg);border:1px solid var(--grnbd);color:#b9e8c6;border-radius:10px}
+.m.adm{align-self:flex-start;max-width:85%;background:#2a2208;border:1px solid var(--yel);border-radius:14px 14px 14px 4px}
+.m.adm b.who{display:block;font-size:11px;color:var(--yel);margin-bottom:2px}
+.m.me.admme{background:#b8860b}
+.alert{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#2a2208;border-bottom:1px solid var(--yel);color:#ffe7a3;font-size:13px;font-weight:600;padding:10px 14px}
+.m.flag{align-self:center;text-align:center;max-width:92%;font-size:12px;background:var(--redbg);border:1px solid var(--redbd);color:#f3c2c5;border-radius:10px}
+.hid{background:#2a2a33;color:var(--mu2);border-radius:4px;padding:0 4px}
+.compose{position:sticky;bottom:70px;background:var(--bg);padding:10px 0;display:flex;gap:8px}
+.ov{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.75);display:flex;align-items:flex-end;justify-content:center}
+.sheet{width:100%;max-width:560px;max-height:92vh;overflow-y:auto;background:var(--bg);border:1px solid var(--bd);border-radius:20px 20px 0 0;padding:18px 16px 24px;display:flex;flex-direction:column;gap:14px}
+@media(min-width:700px){.ov{align-items:center}.sheet{border-radius:20px}}
+.sheet h2{margin:0;font-size:18px}
+.x{margin-left:auto;width:36px;height:36px;border-radius:10px;border:1px solid var(--bd);background:var(--s2);color:var(--tx);font-size:18px}
+.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);z-index:60;background:#f2f2f5;color:#0b0b10;font-size:13px;font-weight:600;padding:10px 16px;border-radius:12px;max-width:90%;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.cat{position:relative;cursor:pointer}
+.cat input{position:absolute;opacity:0;width:1px;height:1px}
+.cat div{height:100%;border:1px solid var(--bd);background:var(--s1);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:4px}
+.cat b{font-size:14px;color:var(--tx)}
+.cat small{font-size:11px;color:var(--mu);line-height:1.35}
+.cat input:checked+div{border-color:var(--red);background:var(--redbg);box-shadow:0 0 0 1px var(--red)}
+.cat input:focus-visible+div{outline:2px solid var(--yel)}
+.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.photos div{height:90px;border-radius:10px;background-size:cover;background-position:center;position:relative}
+.photos button.rm{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(0,0,0,.7);color:#fff;font-size:13px}
+.add{height:90px;border-radius:10px;border:1px dashed var(--redbd);background:var(--redbg);color:var(--red2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;cursor:pointer}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:14px;scrollbar-width:none}
+.gal div{flex:none;width:100%;height:260px;scroll-snap-align:start;background-size:cover;background-position:center;position:relative}
+.stat{background:var(--s1);border:1px solid var(--bd);border-radius:12px;padding:12px}
+.stat small{display:block;font-size:11px;color:var(--mu2)}
+.stat b{font-family:'Saira Condensed',sans-serif;font-size:24px}
+.cred{background:#0b0b10;border:1px dashed var(--yel);border-radius:10px;padding:10px;font-family:ui-monospace,monospace;font-size:13px;word-break:break-all}
+
+</style></head><body>
+<div class="app" id="app"></div>
+<div id="ov"></div>
+<div id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+'use strict';
+const SUPABASE_URL='https://oufbanqqbgdclmiavbay.supabase.co';
+const SUPABASE_KEY='sb_publishable_ROj8Eb-ZLHHu6dW40Hhudw_xwphQciL';
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+const ICON={cart:'<path d="M2 3h3l3 12h11l2-8H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/>',store:'<path d="M3 9l2-5h14l2 5M4 9v11h16V9M3 9h18M9 20v-6h6v6"/>',fire:'<path d="M12 22c4 0 7-3 7-7 0-4-3-6-4-10-2 2-3 4-3 6-1-1-2-2-2-4-3 3-5 5-5 8 0 4 3 7 7 7z"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',home:'<path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/>',list:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/>',shield:'<path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/>',back:'<path d="M15 5l-7 7 7 7"/>',heart:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>',crown:'<path d="M3 18L4 7l5 5 3-7 3 7 5-5 1 11z"/>',send:'<path d="M4 12l16-8-6 16-3-6z"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>'};
+const ic=(n,s=22,x='')=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${x}>${ICON[n]}</svg>`;
+const GR=['linear-gradient(140deg,#5a1a10,#1b1014)','linear-gradient(140deg,#123a5a,#0f1020)','linear-gradient(140deg,#4a3a08,#14120c)','linear-gradient(140deg,#3a0f2a,#120c14)','linear-gradient(140deg,#0f3a2a,#0c1412)','linear-gradient(140deg,#2a2a5a,#0f0f20)'];
+const COUNTRY={CO:'Colombia',MX:'México',US:'Estados Unidos'};
+const CUR_OF={CO:'COP',MX:'MXN',US:'USD'};
+const REGION={SUR:'SUR',NA:'NA',EEUU:'EEUU',TODAS:'Todas las regiones'};
+const CATS=[['Normal','Cuenta sencilla y económica para empezar','#2a2a33','#e2e2e8'],['Veterana','Cuenta antigua con objetos de temporadas que ya no salen','#7a4a12','#ffd9a3'],['Élite','Muchos pases élite y pase Booyah','#ffc21a','#1a1400'],['Coleccionista','Skins raras, de evento o colaboraciones','#7c3aed','#ffffff'],['Con todo','Full: pases, skins raras y armas evolutivas al máximo','#e3262f','#ffffff']];
+const ORDER_ST={esperando_pago:['Esperando pago','#2a2a33','#e2e2e8'],pago_enviado:['Comprobante enviado','#4a3a08','#ffd466'],pago_confirmado:['Pago confirmado','#123a5a','#9fd0ff'],entregado:['Datos entregados','#3a0f2a','#f0a6d8'],confirmado:['Comprador confirmó','#0f3a2a','#7ee2b0'],liberado:['Completado','#16a34a','#fff'],disputa:['En disputa','#e3262f','#fff'],reembolsado:['Reembolsado','#2a2a33','#a8a8b4']};
+const LIST_ST={pendiente:['En revisión','#4a3a08','#ffd466'],aprobada:['Publicada','#0f3a2a','#7ee2b0'],rechazada:['Rechazada','#5a1518','#ffb3b7'],reservada:['Reservada','#123a5a','#9fd0ff'],vendida:['Vendida','#16a34a','#fff']};
+const RULE='Está prohibido compartir números de teléfono, WhatsApp, redes sociales, correos o enlaces. El intermediario MerketFF es quien coordina el trato.';
+
+const S={cfg:{buyer_fee_usd:10,seller_fee_usd:10,cop_per_usd:4000,cop_per_mxn:215,strike_limit:3,support_whatsapp:'3235857560',pay_co:'',pay_mx:'',pay_us:''},listings:[],profiles:{},convs:[],msgs:[],orders:[],offers:[],favs:[],secrets:{},user:null,ready:false};
+const ui={cur:null,chip:'Todas',q:'',sort:'recientes',conv:null,adminTab:'solicitudes',offTab:'recibidas',modal:null,photos:[],reg:false,busy:false,proof:null};
+const seenKey=()=>'mff_seen_'+(S.user?S.user.id:'x');
+let seen={};
+const me=()=>S.user?S.profiles[S.user.id]||null:null;
+const U=id=>S.profiles[id]||{name:'—',id:''};
+const Lst=id=>S.listings.find(l=>l.id===id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const buyerFee=()=>S.cfg.buyer_fee_usd*S.cfg.cop_per_usd;
+const sellerFee=()=>S.cfg.seller_fee_usd*S.cfg.cop_per_usd;
+const cur=()=>ui.cur||(me()?CUR_OF[me().country]:'COP');
+function fmt(cop,c){c=c||cur();let v=Number(cop)||0;if(c==='MXN')v/=S.cfg.cop_per_mxn;if(c==='USD')v/=S.cfg.cop_per_usd;return '$'+Math.round(v).toLocaleString('es-CO')+' '+c}
+const toCOP=(v,c)=>{v=Number(v)||0;return c==='MXN'?v*S.cfg.cop_per_mxn:c==='USD'?v*S.cfg.cop_per_usd:v};
+const ago=t=>{const m=Math.round((Date.now()-new Date(t))/60000);if(m<1)return'ahora';if(m<60)return'hace '+m+' min';const h=Math.round(m/60);if(h<24)return'hace '+h+' h';return'hace '+Math.round(h/24)+' d'};
+const hhmm=t=>new Date(t).toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit'});
+const ini=n=>esc(String(n||'?').replace(/[^A-Za-zÁÉÍÓÚÑáéíóúñ0-9 ]/g,'').slice(0,2).toUpperCase()||'?');
+const bg=l=>l.photos&&l.photos.length?`background-image:url(${esc(l.photos[0])})`:`background:${GR[l.id%6]}`;
+const stBadge=(m,k)=>{const s=m[k]||[k,'#2a2a33','#fff'];return `<span class="st" style="background:${s[1]};color:${s[2]}">${s[0]}</span>`};
+const tagStyle=k=>{const c=CATS.find(x=>x[0]===k)||CATS[0];return 'background:'+c[2]+';color:'+c[3]};
+function toast(t){const el=document.getElementById('toast');el.innerHTML=`<div class="toast" role="status">${esc(t)}</div>`;clearTimeout(toast._t);toast._t=setTimeout(()=>el.innerHTML='',3200)}
+const errMsg=e=>{const m=(e&&e.message)||String(e);if(/invalid login/i.test(m))return'Correo o contraseña incorrectos';if(/already registered|already been registered/i.test(m))return'Ese correo ya está registrado';if(/duplicate key.*name|profiles_name_key/i.test(m))return'Ese nombre de usuario ya existe';if(/Database error saving new user/i.test(m))return'Ese nombre de usuario ya existe';if(/Password should/i.test(m))return'La contraseña debe tener mínimo 6 caracteres';if(/rate limit/i.test(m))return'Demasiados intentos, espera un momento';return m};
+function hasContact(t){t=String(t||'');if(/(https?:\/\/|www\.|wa\.me|\S+\.(com|co|net|org|me|link|ly)\b)/i.test(t))return true;if(/[\w.+-]+@[\w-]+\.[\w.]+/.test(t))return true;if(/\b(whats?app|wasap|wsp|telegram|instagram|insta|facebook|celular|tel[eé]fono|ll[aá]mame|mi n[uú]mero)\b/i.test(t))return true;for(const m of t.match(/\+?\d[\d\s().\-]{5,}\d/g)||[]){if(m.replace(/\D/g,'').length>=8&&!/^\d{1,3}([.,]\d{3})+$/.test(m.trim()))return true}return (t.match(/\b(cero|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve)\b/gi)||[]).length>=6}
+
+/* ---------- datos ---------- */
+async function load(){
+ try{
+  const q=[sb.from('settings').select('*').eq('id',1).maybeSingle(),sb.from('listings').select('*').order('created_at',{ascending:false}),sb.from('profiles').select('*')];
+  if(S.user)q.push(sb.from('conversations').select('*'),sb.from('messages').select('*').order('created_at'),sb.from('orders').select('*').order('created_at',{ascending:false}),sb.from('offers').select('*').order('created_at',{ascending:false}),sb.from('favorites').select('listing_id'));
+  const r=await Promise.all(q);
+  if(r[0].data)S.cfg=r[0].data;
+  S.listings=r[1].data||[];S.profiles={};(r[2].data||[]).forEach(p=>S.profiles[p.id]=p);
+  if(S.user){S.convs=r[3].data||[];S.msgs=r[4].data||[];S.orders=r[5].data||[];S.offers=r[6].data||[];S.favs=(r[7].data||[]).map(f=>f.listing_id)}
+  else{S.convs=[];S.msgs=[];S.orders=[];S.offers=[];S.favs=[]}
+ }catch(e){console.error(e);toast('Sin conexión con el servidor')}
+ S.ready=true;
+}
+let rt;function refresh(){clearTimeout(rt);rt=setTimeout(async()=>{await load();render()},350)}
+function listen(){sb.channel('mff').on('postgres_changes',{event:'*',schema:'public'},refresh).subscribe()}
+async function rpc(name,args,ok){if(ui.busy)return false;ui.busy=true;try{const{data,error}=await sb.rpc(name,args||{});if(error)throw error;if(ok)toast(ok);await load();ui.busy=false;render();return data===undefined||data===null?true:data}catch(e){ui.busy=false;toast(errMsg(e));return false}}
+
+/* ---------- ayudas ---------- */
+const need=()=>{if(!S.user){toast('Primero ingresa o crea tu cuenta');go('ingresar');return false}if(me()&&me().blocked){toast('Tu cuenta está bloqueada');return false}return true};
+function go(h){if(location.hash==='#'+h)render();else location.hash=h;window.scrollTo(0,0)}
+const route=()=>(location.hash||'#inicio').slice(1)||'inicio';
+const isAdmin=()=>me()&&me().role==='admin';
+const myConvs=()=>S.convs.map(c=>{const ms=S.msgs.filter(m=>m.conversation_id===c.id);return{c,last:ms[ms.length-1]}}).filter(x=>x.last).sort((a,b)=>new Date(b.last.created_at)-new Date(a.last.created_at));
+const isUn=(c,last)=>last.sender_id!==S.user.id&&new Date(last.created_at).getTime()>(seen[c.id]||0)&&!(isAdmin()&&false);
+const unread=()=>S.user?myConvs().filter(x=>isUn(x.c,x.last)).length:0;
+const adminReqs=()=>S.convs.filter(c=>c.admin_requested&&!c.admin_joined);
+const pendingOffers=()=>S.user?S.offers.filter(o=>o.seller_id===S.user.id&&o.status==='pendiente').length:0;
+const orderOf=c=>c.order_id?S.orders.find(o=>o.id===c.order_id):null;
+
+/* ---------- vistas ---------- */
+function demoBar(){const u=me();const n=isAdmin()?adminReqs().length:0;const nb=isAdmin()?Object.values(S.profiles).filter(p=>p.auto_blocked&&p.blocked).length:0;
+return (nb?`<div class="alert" style="background:#1c0b0d;border-color:#e3262f;color:#f3c2c5"><span>${nb} usuario(s) bloqueado(s) por compartir contacto</span><button class="btn dang sm" data-a="adm" data-v="usuarios">Revisar</button></div>`:'')+(n?`<div class="alert"><span>${ic('fire',18)} ${n===1?'1 chat pide':n+' chats piden'} al intermediario</span><button class="btn yel sm" data-a="adm" data-v="solicitudes">Ver</button></div>`:'')}
+function header(){return `<header class="head"><div class="row between"><div class="row">${ic('crown',28,'style="color:#e3262f;fill:#e3262f;stroke:#e3262f"')}<div class="brand" style="font-size:30px">MERKET<span>FF</span></div></div><div class="pills" role="group" aria-label="Moneda">${['COP','MXN','USD'].map(c=>`<button data-a="cur" data-v="${c}" class="${cur()===c?'on':''}">${c}</button>`).join('')}</div></div><div class="tag">Tu market gaming · Conecta · Negocia · Juega</div></header>
+<nav class="quick" aria-label="Accesos rápidos"><a class="qa" href="#inicio" data-a="toCatalog">${ic('cart')}Comprar</a><a class="qa" href="#vender">${ic('store')}Vender</a><a class="qa" href="#ofertas">${pendingOffers()?`<span class="badge">${pendingOffers()}</span>`:''}${ic('fire')}Ofertas</a><a class="qa" href="#mensajes">${unread()?`<span class="badge">${unread()}</span>`:''}${ic('chat')}Mensajes</a><a class="qa prof" href="#${S.user?'perfil':'ingresar'}" aria-label="${S.user?'Mi perfil':'Ingresar o registrarse'}">${ic('user',24)}</a></nav>`}
+function bottomNav(r){const nreq=isAdmin()?adminReqs().length:0;const items=[['inicio','home','Inicio'],['publicaciones','list','Publicaciones'],['mensajes','chat','Mensajes'],isAdmin()?['admin','gear','Admin']:['compras','shield','Mis compras'],[S.user?'perfil':'ingresar','user','Perfil']];
+return `<nav class="nav" aria-label="Navegación principal"><div>${items.map(([h,i,t])=>`<a href="#${h}" class="${r===h?'on':''}">${h==='mensajes'&&unread()?`<span class="badge">${unread()}</span>`:''}${h==='admin'&&nreq?`<span class="badge" style="background:#ffc21a;color:#1a1400">${nreq}</span>`:''}${ic(i)}${t}</a>`).join('')}</div></nav>`}
+function visible(){let ls=S.listings.filter(l=>l.status==='aprobada'&&!(U(l.seller_id).blocked));
+if(ui.chip==='Favoritos')ls=ls.filter(l=>S.favs.includes(l.id));else if(ui.chip!=='Todas')ls=ls.filter(l=>l.kind===ui.chip||l.region===ui.chip||(['SUR','NA','EEUU'].includes(ui.chip)&&l.region==='TODAS'));
+if(ui.q){const q=ui.q.toLowerCase();ls=ls.filter(l=>(l.title+' '+l.description+' '+U(l.seller_id).name+' '+l.id+' '+l.rank+' '+l.kind+' '+l.region).toLowerCase().includes(q))}
+const so={recientes:(a,b)=>new Date(b.created_at)-new Date(a.created_at),barato:(a,b)=>a.price_cop-b.price_cop,caro:(a,b)=>b.price_cop-a.price_cop,nivel:(a,b)=>b.level-a.level};return ls.sort(so[ui.sort])}
+function card(l){const s=U(l.seller_id);const fav=S.favs.includes(l.id);
+return `<article class="card"><div style="position:relative"><button class="ph" style="${bg(l)}" data-a="open" data-id="${l.id}" aria-label="Ver ${esc(l.title)}">${l.photos.length?'':'<span class="lbl">Foto de la cuenta</span>'}<span class="t" style="${tagStyle(l.kind)}">${esc(l.kind)}</span><span class="n">${esc(REGION[l.region])} · Nv ${l.level}</span></button><button class="fav" data-a="fav" data-id="${l.id}" aria-label="Favorito" style="color:${fav?'#ff3b45':'#fff'}">${ic('heart',16,fav?'fill="#ff3b45"':'')}</button></div>
+<div class="cb"><div class="cid">#${l.id} · ${esc(s.name)}</div><div class="ct">${esc(l.title)}</div><div class="price">${fmt(l.price_cop)}</div><div class="ver">${s.verified?'✓ Verificado':'Sin verificar'}</div>
+<div class="row" style="margin-top:auto"><button class="btn ghost sm" style="flex:1" data-a="chatL" data-id="${l.id}">Chat</button><button class="btn sm" style="flex:1.4" data-a="${l.accepts_offers?'offer':'open'}" data-id="${l.id}">${l.accepts_offers?'Ofertar':'Ver'}</button></div></div></article>`}
+function vInicio(){const ls=visible();const chips=['Todas',...CATS.map(c=>c[0]),'SUR','NA','EEUU','Favoritos'];
+return header()+`<section class="hero"><h1>Cuentas de<br><span>Free Fire</span></h1><p>Compra y vende con pago protegido. Retenemos el dinero hasta que la cuenta esté en tus manos.</p><div class="row"><a class="btn" style="flex:1" href="#inicio" data-a="toCatalog">Explorar catálogo</a><a class="btn yel" style="flex:1" href="#vender">Vender mi cuenta</a></div></section>
+<div class="trust"><div><b>Pago protegido</b><small>Retenemos el dinero</small></div><div><b>Cuentas revisadas</b><small>Verificamos datos</small></div><button data-a="support" style="text-align:left;background:var(--s2);border:1px solid var(--bd);border-radius:12px;padding:10px 8px;color:var(--tx)"><b style="display:block;font-size:12px;color:var(--grn)">Soporte</b><small style="font-size:11px;color:var(--mu)">Escríbenos aquí</small></button></div>
+<div class="search" id="catalog"><input type="search" id="q" aria-label="Buscar" placeholder="Buscar skin, rango, vendedor, #ID…" value="${esc(ui.q)}"></div>
+<div class="chips">${chips.map(c=>`<button class="chip ${ui.chip===c?'on':''}" data-a="chip" data-v="${c}">${c}</button>`).join('')}</div>
+<div class="row between" style="padding:14px 16px 10px"><div class="muted"><b style="color:#f2f2f5">${ls.length}</b> cuentas disponibles</div><select id="sort" aria-label="Ordenar" style="width:auto;padding:8px 10px;font-size:12px;border-radius:10px">${[['recientes','Más recientes'],['barato','Menor precio'],['caro','Mayor precio'],['nivel','Mayor nivel']].map(([v,t])=>`<option value="${v}" ${ui.sort===v?'selected':''}>${t}</option>`).join('')}</select></div>
+${!S.ready?'<div class="empty">Cargando…</div>':ls.length?`<div class="grid">${ls.map(card).join('')}</div>`:'<div class="empty">Aún no hay cuentas publicadas con ese filtro.</div>'}
+<section class="sec"><h2>Cómo funciona el intermediario</h2><div class="step"><i>1</i><div><b>Elige y paga</b><small>Pagas a MerketFF, no al vendedor. El dinero queda retenido.</small></div></div><div class="step"><i>2</i><div><b>Confirmamos tu pago</b><small>Revisamos el comprobante y avisamos al vendedor.</small></div></div><div class="step"><i>3</i><div><b>Recibes la cuenta</b><small>El vendedor entrega los accesos por el chat interno. Los cambias y confirmas.</small></div></div><div class="step"><i>4</i><div><b>Liberamos el pago</b><small>Solo entonces le pagamos al vendedor.</small></div></div>
+<div style="font-size:12px;color:var(--yel);border-top:1px solid var(--bd);padding-top:10px">Comisión del intermediario: ${fmt(buyerFee())} el comprador + ${fmt(sellerFee())} el vendedor.</div></section>
+<section class="sec" style="display:flex;flex-direction:column;gap:10px"><h2 style="margin:0">¿Necesitas ayuda?</h2><div class="muted" style="font-size:13px">Habla directamente con el equipo de soporte de MerketFF.</div><button class="btn grn full" data-a="support">Comunicarme con soporte</button></section>`}
+const ptitle=(t,b)=>`<div class="ptitle"><a class="back" href="#${b||'inicio'}" aria-label="Volver">${ic('back',20)}</a><h1>${t}</h1></div>`;
+function vIngresar(){return `<div class="page" style="max-width:460px;margin:0 auto">${ptitle('Mi cuenta')}<div style="text-align:center">${ic('crown',40,'style="color:#e3262f;fill:#e3262f"')}<div class="brand" style="font-size:38px">MERKET<span>FF</span></div></div>
+<div class="pills" style="display:grid;grid-template-columns:1fr 1fr;border-radius:14px;padding:4px"><button class="${ui.reg?'':'on'}" style="height:42px;border-radius:10px;font-size:14px" data-a="regTab" data-v="0">Ingresar</button><button class="${ui.reg?'on':''}" style="height:42px;border-radius:10px;font-size:14px" data-a="regTab" data-v="1">Registrarse</button></div>
+<form data-f="${ui.reg?'register':'login'}" style="display:flex;flex-direction:column;gap:12px">${ui.reg?`<label class="f">Nombre de usuario<input name="name" required minlength="3" maxlength="24" placeholder="Ej: ReyDelBooyah"></label><label class="f">País<select name="country"><option value="CO">Colombia (COP)</option><option value="MX">México (MXN)</option><option value="US">Estados Unidos (USD)</option></select></label>`:''}
+<label class="f">Correo<input name="email" type="email" required placeholder="tucorreo@gmail.com"></label><label class="f">Contraseña<input name="pass" type="password" required minlength="6" placeholder="Mínimo 6 caracteres"></label>
+${ui.reg?`<label class="row muted" style="align-items:flex-start"><input type="checkbox" required style="width:18px;height:18px;margin-top:1px;accent-color:#e3262f">Acepto los términos, la política de reembolsos y confirmo que soy mayor de edad.</label>`:''}<button class="btn full" type="submit">${ui.reg?'Crear cuenta':'Ingresar'}</button></form></div>`}
+function vPerfil(){const u=me();if(!u)return vIngresar();const mine=S.listings.filter(l=>l.seller_id===u.id);const sold=S.orders.filter(o=>o.seller_id===u.id&&o.status==='liberado');
+return `<div class="page">${ptitle('Mi perfil')}<div class="box row" style="gap:14px"><div class="av" style="width:58px;height:58px;font-size:18px">${ini(u.name)}</div><div style="flex:1"><div style="font-weight:700;font-size:17px">${esc(u.name)} ${u.role==='admin'?'<span class="st" style="background:#ffc21a;color:#1a1400">Dueño</span>':''}</div><div class="muted">${esc(S.user.email)} · ${COUNTRY[u.country]}</div><div class="ver" style="margin-top:4px">${u.verified?'✓ Identidad verificada':'<span style="color:#ffd466">Sin verificar</span>'}</div></div></div>
+<div class="g2"><div class="stat"><small>Publicaciones</small><b>${mine.length}</b></div><div class="stat"><small>Ventas completadas</small><b>${sold.length}</b></div></div>
+${!u.verified?`<div class="ok">Para tener la insignia de verificado, escríbele a soporte con tu documento.</div>`:''}<a class="btn ghost full" href="#publicaciones">Mis publicaciones</a><a class="btn ghost full" href="#compras">Mis compras y ventas</a>${u.role==='admin'?'<a class="btn yel full" href="#admin">Panel de administrador</a>':''}<button class="btn grn full" data-a="support">Comunicarme con soporte</button><button class="btn dang full" data-a="logout">Cerrar sesión</button></div>`}
+function vVender(){if(!S.user)return `<div class="page">${ptitle('Vender mi cuenta')}<div class="empty">Ingresa para publicar tu cuenta.<br><br><a class="btn" href="#ingresar">Ingresar o registrarme</a></div></div>`;
+return `<div class="page" style="max-width:640px;margin:0 auto">${ptitle('Vender mi cuenta')}<form data-f="sell" style="display:flex;flex-direction:column;gap:14px"><label class="f">Título de la publicación<input name="title" required minlength="3" maxlength="70" placeholder="Ej: Cuenta Élite con 24 pases y armas evolutivas"></label>
+<div class="g2"><label class="f">Región<select name="region">${Object.entries(REGION).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></label><label class="f">Nivel<input name="level" type="number" min="1" max="100" required placeholder="72"></label><label class="f">Pases élite<input name="passes" type="number" min="0" value="0"></label><label class="f">Armas evolutivas<input name="evo" type="number" min="0" value="0"></label></div>
+<label class="f">Rango máximo<select name="rank"><option>Bronce</option><option>Plata</option><option>Oro</option><option>Platino</option><option selected>Diamante</option><option>Heroico</option><option>Gran Maestro</option></select></label>
+<fieldset style="border:0;margin:0;padding:0"><legend style="font-size:12px;font-weight:600;color:#c9c9d3;padding:0;margin-bottom:8px">Categoría de la cuenta</legend><div class="cats">${CATS.map((c,i)=>`<label class="cat"><input type="radio" name="kind" value="${c[0]}" ${i===0?'checked':''}><div><span class="st" style="align-self:flex-start;background:${c[2]};color:${c[3]}">${c[0]}</span><small>${c[1]}</small></div></label>`).join('')}</div></fieldset>
+<label class="f">Cuenta vinculada a<select name="linked"><option>Google</option><option>Facebook</option><option>VK</option><option>X / Twitter</option></select></label>
+<div style="display:flex;flex-direction:column;gap:8px"><div class="row between" style="font-size:12px;font-weight:600;color:#c9c9d3"><span>Fotos de la cuenta</span><span class="muted">${ui.photos.length}/6</span></div><div class="photos">${ui.photos.map((p,i)=>`<div style="background-image:url(${p.url})"><button type="button" class="rm" data-a="rmPhoto" data-i="${i}" aria-label="Quitar foto">×</button></div>`).join('')}${ui.photos.length<6?`<label class="add">+ Agregar<input type="file" accept="image/*" multiple id="photoIn" style="display:none"></label>`:''}</div></div>
+<label class="f">Descripción<textarea name="desc" rows="4" maxlength="600" placeholder="Desde cuándo juegas, skins destacadas, eventos…"></textarea></label><div class="warn">No pongas teléfonos, WhatsApp ni enlaces en la publicación.</div>
+<div class="box" style="display:flex;flex-direction:column;gap:10px"><div class="row"><label class="f" style="flex:1">Precio de venta<input name="price" type="number" min="1" required placeholder="250000" id="priceIn"></label><label class="f" style="width:100px">Moneda<select name="pcur" id="pcurIn"><option ${cur()==='COP'?'selected':''}>COP</option><option ${cur()==='MXN'?'selected':''}>MXN</option><option ${cur()==='USD'?'selected':''}>USD</option></select></label></div>
+<label class="row" style="font-size:13px;color:#c9c9d3"><input type="checkbox" name="offers" checked style="width:18px;height:18px;accent-color:#e3262f">Aceptar ofertas de compradores</label><div class="kv" style="border-top:1px solid var(--bd);padding-top:10px"><span>Tú recibes</span><b id="net">—</b></div><div class="muted" style="font-size:11px">Comisión del vendedor: ${fmt(sellerFee())}, se descuenta al recibir el pago. El comprador paga aparte su comisión.</div></div>
+<label class="row muted" style="align-items:flex-start"><input type="checkbox" required style="width:18px;height:18px;margin-top:1px;accent-color:#e3262f">Confirmo que soy el dueño original y entregaré los accesos por el chat de MerketFF.</label><button class="btn full" type="submit">Enviar a revisión</button></form></div>`}
+function vPublicaciones(){if(!S.user)return vVender();const mine=S.listings.filter(l=>l.seller_id===S.user.id);
+return `<div class="page">${ptitle('Mis publicaciones')}<a class="btn full" href="#vender">+ Publicar otra cuenta</a>${mine.length?`<div class="list">${mine.map(l=>`<div class="li"><div class="thumb" style="${bg(l)}"></div><div style="flex:1;min-width:0"><div style="font-weight:600;font-size:14px">${esc(l.title)}</div><div class="muted">#${l.id} · ${fmt(l.price_cop)}</div><div style="margin-top:4px">${stBadge(LIST_ST,l.status)}</div></div>${['aprobada','pendiente','rechazada'].includes(l.status)?`<button class="btn dang sm" data-a="delL" data-id="${l.id}">Borrar</button>`:''}</div>`).join('')}</div>`:'<div class="empty">Todavía no has publicado cuentas.</div>'}</div>`}
+function orderRow(o,role){const l=Lst(o.listing_id)||{id:0,title:'(cuenta)',photos:[]};const other=role==='buyer'?U(o.seller_id):U(o.buyer_id);
+return `<button class="li" data-a="openConv" data-id="${o.conversation_id||''}"><div class="thumb" style="${bg(l)}"></div><div style="flex:1;min-width:0"><div style="font-weight:600;font-size:14px">${esc(l.title)}</div><div class="muted">P${o.id} · ${role==='buyer'?'Vendedor':'Comprador'}: ${esc(other.name)} · ${fmt(o.price_cop)}</div><div style="margin-top:4px">${stBadge(ORDER_ST,o.status)}</div></div></button>`}
+function vCompras(){if(!S.user)return vVender();const b=S.orders.filter(o=>o.buyer_id===S.user.id),s=S.orders.filter(o=>o.seller_id===S.user.id);
+return `<div class="page">${ptitle('Compras y ventas')}<h3 style="margin:0;font-size:15px">Mis compras</h3>${b.length?`<div class="list">${b.map(o=>orderRow(o,'buyer')).join('')}</div>`:'<div class="empty">Aún no has comprado.</div>'}<h3 style="margin:0;font-size:15px">Mis ventas</h3>${s.length?`<div class="list">${s.map(o=>orderRow(o,'seller')).join('')}</div>`:'<div class="empty">Aún no has vendido.</div>'}</div>`}
+function vOfertas(){if(!S.user)return vVender();const u=S.user.id;const rec=S.offers.filter(o=>o.seller_id===u),sent=S.offers.filter(o=>o.buyer_id===u);const arr=ui.offTab==='recibidas'?rec:sent;const OST={pendiente:['Pendiente','#4a3a08','#ffd466'],aceptada:['Aceptada','#0f3a2a','#7ee2b0'],rechazada:['Rechazada','#5a1518','#ffb3b7']};
+return `<div class="page">${ptitle('Ofertas')}<div class="tabs"><button class="chip ${ui.offTab==='recibidas'?'on':''}" data-a="offTab" data-v="recibidas">Recibidas (${rec.filter(o=>o.status==='pendiente').length})</button><button class="chip ${ui.offTab==='enviadas'?'on':''}" data-a="offTab" data-v="enviadas">Enviadas</button></div>
+${arr.length?`<div class="list">${arr.map(o=>{const l=Lst(o.listing_id)||{id:0,title:'(cuenta)',price_cop:0,photos:[]};const ord=o.order_id?S.orders.find(x=>x.id===o.order_id):null;return `<div class="li" style="flex-wrap:wrap"><div class="thumb" style="${bg(l)}"></div><div style="flex:1;min-width:0"><div style="font-weight:600;font-size:14px">${esc(l.title)}</div><div class="muted">${ui.offTab==='recibidas'?'De '+esc(U(o.buyer_id).name):'A '+esc(U(o.seller_id).name)} · Precio ${fmt(l.price_cop)}</div><div class="price" style="font-size:20px;margin-top:4px">Oferta: ${fmt(o.price_cop)}</div><div style="margin-top:4px">${stBadge(OST,o.status)}</div></div>
+${ui.offTab==='recibidas'&&o.status==='pendiente'?`<div class="row" style="width:100%"><button class="btn grn sm" style="flex:1" data-a="acceptOffer" data-id="${o.id}">Aceptar</button><button class="btn dang sm" style="flex:1" data-a="rejectOffer" data-id="${o.id}">Rechazar</button></div>`:''}${ui.offTab==='enviadas'&&o.status==='aceptada'&&ord?`<button class="btn sm" style="width:100%" data-a="openConv" data-id="${ord.conversation_id}">Ir a pagar</button>`:''}</div>`}).join('')}</div>`:'<div class="empty">No hay ofertas aquí.</div>'}</div>`}
+function stagesHTML(o){const order=['pago_enviado','pago_confirmado','entregado','confirmado','liberado'];const names=['Pagado','Confirmado','Entrega','Revisión','Liberado'];const idx=order.indexOf(o.status);return `<div class="stages">${names.map((n,i)=>`<div class="${i<=idx?'d':''}"><span></span>${n}</div>`).join('')}</div>`}
+function mediatorBar(c,o,l){const u=me();const isA=isAdmin()&&u.id!==c.buyer_id&&u.id!==c.seller_id;const done=o&&['liberado','reembolsado'].includes(o.status);const gold='style="color:#ffe7a3;background:#2a2208;border-color:#ffc21a"';
+if(isA){let h='';if(!c.admin_joined)h+=`<button class="btn yel full" data-a="joinConv" data-id="${c.id}">Entrar al chat como intermediario</button>`;else h+=`<div class="ok" ${gold}>Estás en este chat como intermediario. Tus mensajes salen destacados y sin censura.</div>`;if(!o&&l&&l.status==='aprobada')h+=`<button class="btn full" data-a="adminOrder">Crear pedido por el precio acordado</button>`;return `<div style="display:flex;flex-direction:column;gap:8px">${h}</div>`}
+if(done)return '';if(c.admin_joined)return `<div class="ok" ${gold}><b style="color:#ffc21a">MerketFF está en este chat.</b> Sigue las instrucciones del intermediario.</div>`;if(c.admin_requested)return `<div class="ok" ${gold}>Ya avisamos al intermediario. Entrará a este chat en breve.</div>`;
+return `<button class="btn yel full" data-a="reqAdmin">${ic('shield',18)} Ya nos pusimos de acuerdo: llamar al intermediario</button>`}
+function convActions(c,o){if(!o)return '';const u=S.user.id,isB=u===o.buyer_id,isS=u===o.seller_id;let h='';
+if(isB&&o.status==='esperando_pago')h+=`<button class="btn full" data-a="pay" data-id="${o.id}">Pagar ${fmt(Number(o.price_cop)+Number(o.buyer_fee_cop))}</button>`;
+if(isB&&o.status==='pago_enviado')h+=`<div class="muted" style="text-align:center">MerketFF está revisando tu comprobante.</div>`;
+if(isS&&o.status==='pago_enviado')h+=`<div class="muted" style="text-align:center">Espera a que MerketFF confirme el pago antes de entregar.</div>`;
+if(isS&&o.status==='pago_confirmado')h+=`<button class="btn yel full" data-a="deliver" data-id="${o.id}">Entregar datos de acceso</button>`;
+if(isB&&['entregado','confirmado','liberado','disputa'].includes(o.status))h+=`<button class="btn yel full" data-a="showCred" data-id="${o.id}">Ver datos de acceso</button>`;
+if(isB&&o.status==='entregado')h+=`<div class="row"><button class="btn grn" style="flex:1" data-a="confirm" data-id="${o.id}">Confirmar: todo bien</button><button class="btn dang" style="flex:1" data-a="dispute" data-id="${o.id}">Tengo un problema</button></div>`;
+if(o.status==='confirmado')h+=`<div class="muted" style="text-align:center">${isS?'El comprador confirmó. MerketFF te enviará el pago.':'Gracias. MerketFF liberará el pago al vendedor.'}</div>`;
+return h?`<div style="display:flex;flex-direction:column;gap:8px">${h}</div>`:''}
+function vMensajes(){if(!S.user)return vVender();const u=me();
+if(ui.conv){const c=S.convs.find(x=>x.id===ui.conv);if(c){seen[c.id]=Date.now();try{localStorage.setItem(seenKey(),JSON.stringify(seen))}catch(e){}
+const l=Lst(c.listing_id);const o=orderOf(c);const other=S.user.id===c.buyer_id?U(c.seller_id):S.user.id===c.seller_id?U(c.buyer_id):U(c.buyer_id);const ms=S.msgs.filter(m=>m.conversation_id===c.id);
+return `<div class="page" style="max-width:720px;margin:0 auto;gap:10px"><div class="ptitle"><button class="back" data-a="closeConv" aria-label="Volver">${ic('back',20)}</button><div class="av">${ini(other.name)}</div><div style="flex:1;min-width:0"><div style="font-weight:700">${isAdmin()&&S.user.id!==c.buyer_id&&S.user.id!==c.seller_id?esc(U(c.buyer_id).name)+' ↔ '+esc(U(c.seller_id).name):esc(other.name)} ${other.verified?'<span class="ver">· Verificado</span>':''}</div><div class="muted">#${l?l.id:''} · ${esc(l?l.title:'')}</div></div></div>
+${o?`<div class="box" style="display:flex;flex-direction:column;gap:8px">${stagesHTML(o)}<div class="row between"><span class="muted">P${o.id} · ${fmt(o.price_cop)}</span>${stBadge(ORDER_ST,o.status)}</div></div>`:`<div class="box row between"><span class="muted">Precio ${l?fmt(l.price_cop):''}</span>${l&&l.status==='aprobada'&&S.user.id===c.buyer_id?`<button class="btn sm" data-a="buy" data-id="${l.id}">Comprar seguro</button>`:''}</div>`}
+${mediatorBar(c,o,l)}${convActions(c,o)}${!isAdmin()&&!u.blocked?'<button class="btn ghost sm" data-a="support">¿Problemas? Comunicarme con soporte</button>':''}
+${!isAdmin()?`<div class="warn"><b style="color:var(--red2)">Prohibido compartir teléfonos.</b> ${RULE} Si lo intentas, el mensaje se bloquea y a la ${S.cfg.strike_limit}ª vez tu cuenta queda bloqueada.${u.strikes?` <b>Llevas ${u.strikes} de ${S.cfg.strike_limit} advertencias.</b>`:''}</div>`:''}
+<div class="msgs">${ms.map(m=>{if(m.is_system)return `<div class="m sys">${esc(m.body)}<small>${hhmm(m.created_at)}</small></div>`;const mine=m.sender_id===S.user.id;const sa=U(m.sender_id).role==='admin';if(sa&&!mine)return `<div class="m adm"><b class="who">MerketFF · Intermediario</b>${esc(m.body)}<small>${hhmm(m.created_at)}</small></div>`;return `<div class="m ${mine?'me':'them'}${mine&&sa?' admme':''}">${isAdmin()&&!mine?'<b style="font-size:11px">'+esc(U(m.sender_id).name)+'</b>\n':''}${esc(m.body)}<small>${hhmm(m.created_at)}</small></div>`}).join('')}</div>
+${u.blocked?`<div class="warn" style="text-align:center"><b style="color:var(--red2)">Tu cuenta está bloqueada</b> por intentar compartir datos de contacto. Escríbele a soporte para revisar tu caso.<br><button class="btn grn sm" style="margin-top:8px" data-a="support">Comunicarme con soporte</button></div>`:`<div class="compose" style="flex-direction:column;gap:6px"><div id="cwarn" class="muted" style="display:none;color:#ff4d55;font-weight:600">Este mensaje tiene datos de contacto. No se enviará y contará como advertencia.</div><form data-f="msg" class="row"><input name="t" id="msgIn" autocomplete="off" aria-label="Mensaje" placeholder="Escribe un mensaje…" required><button class="btn" type="submit" aria-label="Enviar" style="width:48px;padding:0;flex:none">${ic('send',20)}</button></form></div>`}</div>`}}
+const cs=myConvs();return `<div class="page">${ptitle('Mensajes')}${!isAdmin()?`<div class="warn">${RULE} Quien lo haga será bloqueado.</div>`:''}${cs.length?`<div class="list">${cs.map(({c,last})=>{const other=S.user.id===c.buyer_id?U(c.seller_id):U(c.buyer_id);const l=Lst(c.listing_id)||{title:'(cuenta)'};const un=isUn(c,last);const who=isAdmin()&&S.user.id!==c.buyer_id&&S.user.id!==c.seller_id?U(c.buyer_id).name+' ↔ '+U(c.seller_id).name:other.name;
+return `<button class="li" data-a="openConv" data-id="${c.id}"><div class="av">${ini(who)}</div><div style="flex:1;min-width:0"><div class="row between"><b style="font-size:14px">${esc(who)}</b><span class="muted" style="font-size:11px">${ago(last.created_at)}</span></div><div class="muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(l.title)}</div><div style="font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:${un?'#fff':'#a8a8b4'};font-weight:${un?700:400}">${last.is_system?'MerketFF: ':''}${esc(last.body)}</div></div>${un?'<span class="badge" style="position:static">1</span>':''}</button>`}).join('')}</div>`:'<div class="empty">No tienes conversaciones todavía.</div>'}</div>`}
+function vAdmin(){if(!isAdmin())return `<div class="page">${ptitle('Panel de administrador')}<div class="empty">Solo el dueño puede entrar aquí.</div></div>`;
+const t=ui.adminTab;const users=Object.values(S.profiles);const tabs=[['solicitudes','Solicitudes ('+adminReqs().length+')'],['resumen','Resumen'],['publicaciones','Publicaciones ('+S.listings.filter(l=>l.status==='pendiente').length+')'],['pedidos','Pedidos ('+S.orders.filter(o=>['pago_enviado','confirmado','disputa'].includes(o.status)).length+')'],['usuarios','Usuarios'],['ajustes','Ajustes']];let body='';
+if(t==='solicitudes'){const rq=S.convs.filter(c=>c.admin_requested||c.admin_joined).sort((a,b)=>(b.admin_requested?1:0)-(a.admin_requested?1:0)||new Date(b.admin_requested_at||b.created_at)-new Date(a.admin_requested_at||a.created_at));body=rq.length?`<div class="list">${rq.map(c=>{const l=Lst(c.listing_id)||{id:0,title:'(cuenta)',price_cop:0,photos:[]};const pend=c.admin_requested&&!c.admin_joined;return `<div class="li" style="flex-wrap:wrap"><div class="thumb" style="${bg(l)}"></div><div style="flex:1;min-width:0"><div style="font-weight:600;font-size:14px">${esc(l.title)}</div><div class="muted">Comprador: ${esc(U(c.buyer_id).name)} · Vendedor: ${esc(U(c.seller_id).name)}</div><div class="muted">${c.admin_requested_by?'Pidió: '+esc(U(c.admin_requested_by).name)+' · '+ago(c.admin_requested_at)+' · ':''}Precio ${fmt(l.price_cop)}</div><div style="margin-top:4px"><span class="st" style="${pend?'background:#ffc21a;color:#1a1400':'background:#0f3a2a;color:#7ee2b0'}">${pend?'Esperando':'Atendida'}</span></div></div><button class="btn ${pend?'yel':'ghost'} sm" style="width:100%" data-a="joinConv" data-id="${c.id}">${pend?'Entrar al chat':'Abrir chat'}</button></div>`}).join('')}</div>`:'<div class="empty">Nadie ha pedido al intermediario todavía.<br>Cuando comprador o vendedor toquen "Llamar al intermediario" aparece aquí.</div>'}
+if(t==='resumen'){const done=S.orders.filter(o=>o.status==='liberado');body=`<div class="g2"><div class="stat"><small>Comisiones ganadas</small><b style="color:var(--grn)">${fmt(done.reduce((a,o)=>a+Number(o.buyer_fee_cop)+Number(o.seller_fee_cop),0))}</b></div><div class="stat"><small>Volumen vendido</small><b>${fmt(done.reduce((a,o)=>a+Number(o.price_cop),0))}</b></div><div class="stat"><small>Pedidos activos</small><b>${S.orders.filter(o=>!['liberado','reembolsado'].includes(o.status)).length}</b></div><div class="stat"><small>Dinero retenido</small><b>${fmt(S.orders.filter(o=>['pago_confirmado','entregado','confirmado','disputa'].includes(o.status)).reduce((a,o)=>a+Number(o.price_cop)+Number(o.buyer_fee_cop),0))}</b></div><div class="stat"><small>Usuarios</small><b>${users.length}</b></div><div class="stat"><small>Publicaciones activas</small><b>${S.listings.filter(l=>l.status==='aprobada').length}</b></div></div>
+<div class="box"><b style="font-size:14px">Tareas pendientes</b><div class="muted" style="margin-top:6px;line-height:1.7">• ${S.listings.filter(l=>l.status==='pendiente').length} publicaciones por revisar<br>• ${S.orders.filter(o=>o.status==='pago_enviado').length} comprobantes por confirmar<br>• ${S.orders.filter(o=>o.status==='confirmado').length} pagos por liberar a vendedores<br>• ${S.orders.filter(o=>o.status==='disputa').length} disputas abiertas<br>• ${users.filter(x=>x.auto_blocked&&x.blocked).length} usuarios bloqueados por compartir contacto</div></div>`}
+if(t==='publicaciones'){const ls=[...S.listings].sort((a,b)=>(a.status==='pendiente'?0:1)-(b.status==='pendiente'?0:1));body=ls.length?`<div class="list">${ls.map(l=>`<div class="li" style="flex-wrap:wrap"><div class="thumb" style="${bg(l)}"></div><div style="flex:1;min-width:0"><div style="font-weight:600;font-size:14px">${esc(l.title)}</div><div class="muted">#${l.id} · ${esc(U(l.seller_id).name)} · ${fmt(l.price_cop)}</div><div class="muted" style="font-size:11px">${esc(REGION[l.region])} · Nv ${l.level} · ${esc(l.rank)} · ${l.photos.length} fotos</div><div style="margin-top:4px">${stBadge(LIST_ST,l.status)}</div></div><div class="row" style="width:100%"><button class="btn ghost sm" style="flex:1" data-a="open" data-id="${l.id}">Ver</button>${l.status==='pendiente'||l.status==='rechazada'?`<button class="btn grn sm" style="flex:1" data-a="approve" data-id="${l.id}">Aprobar</button>`:''}${l.status==='pendiente'||l.status==='aprobada'?`<button class="btn dang sm" style="flex:1" data-a="reject" data-id="${l.id}">${l.status==='aprobada'?'Retirar':'Rechazar'}</button>`:''}</div></div>`).join('')}</div>`:'<div class="empty">Sin publicaciones.</div>'}
+if(t==='pedidos'){body=S.orders.length?`<div class="list">${S.orders.map(o=>{const l=Lst(o.listing_id)||{id:0,title:'(cuenta)',photos:[]};let act='';
+if(o.status==='pago_enviado')act=`${o.proof_path?`<button class="btn ghost sm" style="flex:1" data-a="proof" data-id="${o.id}">Ver comprobante</button>`:''}<button class="btn grn sm" style="flex:1" data-a="payOk" data-id="${o.id}">Confirmar pago</button><button class="btn dang sm" style="flex:1" data-a="payNo" data-id="${o.id}">Rechazar</button>`;
+if(o.status==='confirmado')act=`<button class="btn grn sm" style="flex:1" data-a="release" data-id="${o.id}">Liberar ${fmt(o.price_cop-o.seller_fee_cop)} al vendedor</button>`;
+if(o.status==='disputa')act=`<button class="btn sm" style="flex:1" data-a="refund" data-id="${o.id}">Reembolsar comprador</button><button class="btn grn sm" style="flex:1" data-a="release" data-id="${o.id}">Liberar al vendedor</button>`;
+return `<div class="li" style="flex-wrap:wrap"><div class="thumb" style="${bg(l)}"></div><div style="flex:1;min-width:0"><div style="font-weight:600;font-size:14px">P${o.id} · ${esc(l.title)}</div><div class="muted">${esc(U(o.buyer_id).name)} → ${esc(U(o.seller_id).name)}</div><div class="muted">Cuenta ${fmt(o.price_cop)} · Tu comisión ${fmt(Number(o.buyer_fee_cop)+Number(o.seller_fee_cop))} · ${ago(o.created_at)}</div><div style="margin-top:4px">${stBadge(ORDER_ST,o.status)}</div></div><div class="row" style="width:100%;flex-wrap:wrap">${o.conversation_id?`<button class="btn ghost sm" style="flex:1" data-a="openConv" data-id="${o.conversation_id}">Ver chat</button>`:''}${act}</div></div>`}).join('')}</div>`:'<div class="empty">Sin pedidos.</div>'}
+if(t==='usuarios')body=`<div class="list">${users.map(x=>`<div class="li" style="flex-wrap:wrap"><div class="av">${ini(x.name)}</div><div style="flex:1;min-width:0"><div style="font-weight:600">${esc(x.name)} ${x.role==='admin'?'<span class="st" style="background:#ffc21a;color:#1a1400">Dueño</span>':''} ${x.blocked?'<span class="st" style="background:#e3262f;color:#fff">'+(x.auto_blocked?'Bloqueado automático':'Bloqueado')+'</span>':''}</div><div class="muted">${COUNTRY[x.country]} · ${x.verified?'Verificado':'Sin verificar'}</div>${x.strikes?`<div style="font-size:12px;color:#ff4d55;font-weight:600">Advertencias: ${x.strikes} de ${S.cfg.strike_limit}</div>`:''}</div>${x.strikes?`<button class="btn ghost sm" data-a="strikes" data-id="${x.id}">Ver intentos</button>`:''}
+${x.role!=='admin'?`<div class="row" style="width:100%"><button class="btn ghost sm" style="flex:1" data-a="toggleVer" data-id="${x.id}">${x.verified?'Quitar verificación':'Verificar'}</button><button class="btn dang sm" style="flex:1" data-a="toggleBlock" data-id="${x.id}">${x.blocked?'Desbloquear':'Bloquear'}</button></div>`:''}</div>`).join('')}</div>`;
+if(t==='ajustes')body=`<form data-f="cfg" style="display:flex;flex-direction:column;gap:12px"><div class="g2"><label class="f">Comisión comprador (USD)<input name="buyer_fee_usd" type="number" step="0.5" min="0" value="${S.cfg.buyer_fee_usd}"></label><label class="f">Comisión vendedor (USD)<input name="seller_fee_usd" type="number" step="0.5" min="0" value="${S.cfg.seller_fee_usd}"></label><label class="f">COP por 1 USD<input name="cop_per_usd" type="number" min="1" value="${S.cfg.cop_per_usd}"></label><label class="f">COP por 1 MXN<input name="cop_per_mxn" type="number" min="1" value="${S.cfg.cop_per_mxn}"></label><label class="f">WhatsApp de soporte<input name="support_whatsapp" value="${esc(S.cfg.support_whatsapp)}"></label><label class="f">Advertencias antes de bloquear<input name="strike_limit" type="number" min="1" max="10" value="${S.cfg.strike_limit}"></label></div>
+<label class="f">Datos de pago · Colombia<textarea name="pay_co" rows="3">${esc(S.cfg.pay_co)}</textarea></label><label class="f">Datos de pago · México<textarea name="pay_mx" rows="3">${esc(S.cfg.pay_mx)}</textarea></label><label class="f">Datos de pago · Estados Unidos<textarea name="pay_us" rows="3">${esc(S.cfg.pay_us)}</textarea></label><button class="btn full" type="submit">Guardar ajustes</button></form>`;
+return `<div class="page">${ptitle('Panel de administrador')}<div class="tabs">${tabs.map(([k,n])=>`<button class="chip ${t===k?'on':''}" data-a="adm" data-v="${k}">${n}</button>`).join('')}</div>${body}</div>`}
+
+/* ---------- modales ---------- */
+const X=`<button class="x" data-a="close" aria-label="Cerrar">×</button>`;
+function mDetail(id){const l=Lst(id);if(!l)return'';const s=U(l.seller_id);const own=S.user&&S.user.id===l.seller_id;const pics=l.photos.length?l.photos.map(p=>`<div style="background-image:url(${esc(p)})"></div>`).join(''):`<div style="background:${GR[l.id%6]}"><span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;color:rgba(255,255,255,.55)">Galería de fotos</span></div>`;
+return `<div class="row"><span class="st" style="${tagStyle(l.kind)}">${esc(l.kind)}</span><span class="muted">#${l.id}</span>${X}</div><div class="gal">${pics}</div>${l.photos.length>1?`<div class="muted" style="text-align:center;font-size:11px">Desliza para ver ${l.photos.length} fotos</div>`:''}<h2 style="font-size:20px">${esc(l.title)}</h2>
+<div class="box"><div class="price" style="font-size:32px">${fmt(l.price_cop)}</div><div class="muted" style="margin:4px 0 8px">${['COP','MXN','USD'].filter(c=>c!==cur()).map(c=>'≈ '+fmt(l.price_cop,c)).join(' · ')}</div><div style="border-top:1px solid var(--bd);padding-top:8px"><div class="kv"><span>Precio de la cuenta</span><span>${fmt(l.price_cop)}</span></div><div class="kv"><span>Servicio de intermediario</span><span>${fmt(buyerFee())}</span></div><div class="kv" style="font-weight:700"><span style="color:#f2f2f5">Total a pagar</span><span>${fmt(Number(l.price_cop)+buyerFee())}</span></div></div></div>
+<div class="g2">${[['Región',REGION[l.region]],['Nivel',l.level],['Vinculación',l.linked],['Rango máximo',l.rank],['Pases élite',l.passes],['Armas evolutivas',l.evo]].map(([k,v])=>`<div class="spec"><small>${k}</small><b>${esc(v)}</b></div>`).join('')}</div>
+<div><b style="font-size:14px">Descripción del vendedor</b><p style="margin:6px 0 0;font-size:13px;line-height:1.55;color:#c9c9d3">${esc(l.description||'Sin descripción.')}</p></div>
+<div class="box row"><div class="av">${ini(s.name)}</div><div style="flex:1"><b style="font-size:14px">${esc(s.name)}</b> ${s.verified?'<span class="ver">· Verificado</span>':''}<div class="muted">Miembro desde ${new Date(s.created_at||Date.now()).getFullYear()}</div></div></div>
+<div class="ok"><b style="color:var(--grn)">Tu compra está protegida.</b> El dinero queda retenido hasta que confirmes que la cuenta funciona. Si algo falla, te devolvemos el pago.</div><div class="warn"><b style="color:var(--red2)">Nunca negocies por fuera.</b> En el chat no se permiten teléfonos ni redes: quien los comparta es bloqueado. El trato lo cierra el intermediario.</div>
+${own?'<div class="muted" style="text-align:center">Esta es tu publicación.</div>':l.status==='aprobada'?`<div class="row"><button class="btn ghost" style="flex:1" data-a="chatL" data-id="${l.id}">Chat</button>${l.accepts_offers?`<button class="btn yel" style="flex:1" data-a="offer" data-id="${l.id}">Ofertar</button>`:''}<button class="btn" style="flex:1.4" data-a="buy" data-id="${l.id}">Comprar seguro</button></div>`:`<div style="text-align:center">${stBadge(LIST_ST,l.status)}</div>`}`}
+function mOffer(id){const l=Lst(id);return `<div class="row"><h2>Hacer oferta</h2>${X}</div><div class="muted">${esc(l.title)} · Precio publicado ${fmt(l.price_cop)}</div><form data-f="offer" data-id="${l.id}" style="display:flex;flex-direction:column;gap:12px"><label class="f">Tu oferta en ${cur()}<input name="amt" type="number" min="1" required></label><div class="muted">Si el vendedor acepta, se crea el pedido con ese precio.</div><button class="btn full" type="submit">Enviar oferta</button></form>`}
+function mPay(id){const o=S.orders.find(x=>x.id==id);const u=me();const l=Lst(o.listing_id);const pay={CO:S.cfg.pay_co,MX:S.cfg.pay_mx,US:S.cfg.pay_us}[u.country];return `<div class="row"><h2>Pagar pedido P${o.id}</h2>${X}</div><div class="box"><div class="kv"><span>${esc(l?l.title:'')}</span><span>${fmt(o.price_cop)}</span></div><div class="kv"><span>Servicio de intermediario</span><span>${fmt(o.buyer_fee_cop)}</span></div><div class="kv" style="font-weight:700;font-size:16px"><span style="color:#f2f2f5">Total</span><span>${fmt(Number(o.price_cop)+Number(o.buyer_fee_cop))}</span></div></div>
+<div><b style="font-size:14px">Paga a MerketFF (${COUNTRY[u.country]})</b><div class="cred" style="margin-top:8px;white-space:pre-wrap">${esc(pay)}</div></div><form data-f="pay" data-id="${o.id}" style="display:flex;flex-direction:column;gap:12px"><label class="f">Sube el comprobante de pago<input type="file" accept="image/*" id="proofIn" required></label><div id="proofPrev"></div><button class="btn full" type="submit">Enviar comprobante</button></form>`}
+const mDeliver=id=>`<div class="row"><h2>Entregar datos de acceso</h2>${X}</div><div class="ok">Solo el comprador y MerketFF podrán ver estos datos. No los escribas en el chat.</div><form data-f="deliver" data-id="${id}" style="display:flex;flex-direction:column;gap:12px"><label class="f">Correo o usuario vinculado<input name="user" required></label><label class="f">Contraseña<input name="pass" required></label><label class="f">Notas (opcional)<textarea name="note" rows="2"></textarea></label><button class="btn yel full" type="submit">Entregar</button></form>`;
+const mDispute=id=>`<div class="row"><h2>Reportar un problema</h2>${X}</div><form data-f="dispute" data-id="${id}" style="display:flex;flex-direction:column;gap:12px"><label class="f">¿Qué pasó?<select name="why"><option>Los datos no funcionan</option><option>La cuenta no es como se describió</option><option>El vendedor recuperó la cuenta</option><option>Otro</option></select></label><label class="f">Cuéntanos más<textarea name="txt" rows="3" required></textarea></label><div class="muted">El pago queda congelado hasta que MerketFF revise el caso.</div><button class="btn full" type="submit">Abrir disputa</button></form>`;
+function mSupport(){const n=String(S.cfg.support_whatsapp).replace(/\D/g,'');const intl=n.length===10?'57'+n:n;const pretty=n.length===10?n.slice(0,3)+' '+n.slice(3,6)+' '+n.slice(6):n;return `<div class="row"><h2>Soporte MerketFF</h2>${X}</div><div class="muted" style="font-size:13px">¿Tienes un problema con una compra, una venta o tu cuenta? Escríbenos por WhatsApp. Este es el único número oficial de MerketFF.</div><div class="box" style="text-align:center"><div class="muted">WhatsApp de soporte</div><div class="price" style="font-size:34px;color:#f2f2f5;margin-top:6px">+57 ${esc(pretty)}</div></div><a class="btn grn full" href="https://wa.me/${esc(intl)}?text=${encodeURIComponent('Hola MerketFF, necesito ayuda'+(me()?' (usuario: '+me().name+')':''))}" target="_blank" rel="noopener">Abrir WhatsApp</a><button class="btn ghost full" data-a="copySupport">Copiar número</button><div class="warn">Nunca te escribiremos desde otro número para pedirte dinero o contraseñas.</div>`}
+const mAdminOrder=cid=>{const c=S.convs.find(x=>x.id==cid);const l=Lst(c.listing_id);return `<div class="row"><h2>Crear pedido del trato</h2>${X}</div><div class="muted">${esc(l.title)} · ${esc(U(c.buyer_id).name)} compra a ${esc(U(c.seller_id).name)}</div><form data-f="adminOrder" data-id="${c.id}" style="display:flex;flex-direction:column;gap:12px"><label class="f">Precio acordado en ${cur()}<input name="amt" type="number" min="1" required value="${Math.round(toCOP(1,cur())?l.price_cop/toCOP(1,cur()):l.price_cop)}"></label><div class="muted">Se crea el pedido en el chat. El comprador verá el botón para pagar (precio + ${fmt(buyerFee())}) y el vendedor recibirá el precio menos ${fmt(sellerFee())}.</div><button class="btn yel full" type="submit">Crear pedido</button></form>`};
+const mConfirm=(t,a,id)=>`<h2>${t}</h2><div class="row"><button class="btn ghost" style="flex:1" data-a="close">Cancelar</button><button class="btn" style="flex:1" data-a="${a}" data-id="${id}" data-ok="1">Sí, continuar</button></div>`;
+const mHtml=m=>m.t==='detail'?mDetail(m.id):m.t==='offer'?mOffer(m.id):m.t==='pay'?mPay(m.id):m.t==='deliver'?mDeliver(m.id):m.t==='dispute'?mDispute(m.id):m.t==='support'?mSupport():m.t==='adminOrder'?mAdminOrder(m.id):m.t==='confirm'?mConfirm(m.text,m.action,m.id):m.html||'';
+
+/* ---------- render ---------- */
+function render(){const act=document.activeElement;const keep=act&&act.id==='msgIn'?{v:act.value,p:act.selectionStart}:null;const qk=act&&act.id==='q'?{p:act.selectionStart}:null;const r=route();
+const map={inicio:vInicio,ingresar:vIngresar,perfil:vPerfil,vender:vVender,publicaciones:vPublicaciones,compras:vCompras,ofertas:vOfertas,mensajes:vMensajes,admin:vAdmin};
+document.getElementById('app').innerHTML=demoBar()+(map[r]||vInicio)()+bottomNav(r);renderModal();bind();
+if(keep){const i=document.getElementById('msgIn');if(i){i.value=keep.v;i.focus();i.setSelectionRange(keep.p,keep.p);i.dispatchEvent(new Event('input'))}}
+if(qk){const i=document.getElementById('q');if(i){i.focus();i.setSelectionRange(qk.p,qk.p)}}}
+function renderModal(){const ov=document.getElementById('ov');if(!ui.modal){ov.innerHTML='';return}ov.innerHTML=`<div class="ov" data-a="bg"><div class="sheet" role="dialog" aria-modal="true">${mHtml(ui.modal)}</div></div>`;bind()}
+const modal=(t,id,x)=>{ui.modal=Object.assign({t,id},x||{});renderModal()};
+const close=()=>{ui.modal=null;renderModal()};
+function resize(file,max){return new Promise(res=>{const fr=new FileReader();fr.onload=()=>{const img=new Image();img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(b=>res(b),'image/jpeg',.75)};img.onerror=()=>res(null);img.src=fr.result};fr.readAsDataURL(file)})}
+async function upload(bucket,blob){const path=S.user.id+'/'+Date.now()+'-'+Math.random().toString(36).slice(2,7)+'.jpg';const{error}=await sb.storage.from(bucket).upload(path,blob,{contentType:'image/jpeg'});if(error)throw error;return path}
+function bind(){const q=document.getElementById('q');if(q&&!q._b){q._b=1;q.addEventListener('input',()=>{ui.q=q.value;render()})}
+const so=document.getElementById('sort');if(so)so.onchange=()=>{ui.sort=so.value;render()};
+const pi=document.getElementById('photoIn');if(pi)pi.onchange=async()=>{toast('Subiendo fotos…');for(const f of [...pi.files].slice(0,6-ui.photos.length)){try{const b=await resize(f,900);const p=await upload('listing-photos',b);ui.photos.push({path:p,url:sb.storage.from('listing-photos').getPublicUrl(p).data.publicUrl})}catch(e){toast(errMsg(e))}}render()};
+const pr=document.getElementById('priceIn'),pc=document.getElementById('pcurIn'),net=document.getElementById('net');if(pr&&net){const up=()=>{net.textContent=pr.value?fmt(Math.max(0,toCOP(pr.value,pc.value)-sellerFee()),pc.value):'—'};pr.oninput=up;pc.onchange=up}
+const mi=document.getElementById('msgIn'),cw=document.getElementById('cwarn');if(mi&&cw&&!isAdmin())mi.oninput=()=>{cw.style.display=hasContact(mi.value)?'block':'none'};
+const pf=document.getElementById('proofIn');if(pf)pf.onchange=async()=>{ui.proof=pf.files[0]?await resize(pf.files[0],1000):null;document.getElementById('proofPrev').innerHTML=ui.proof?`<img src="${URL.createObjectURL(ui.proof)}" alt="Vista previa" style="width:100%;max-height:220px;object-fit:contain;border-radius:10px">`:''}}
+
+/* ---------- acciones ---------- */
+const A={
+cur:(_,el)=>{ui.cur=el.dataset.v;render()},chip:(_,el)=>{ui.chip=el.dataset.v;render()},
+toCatalog:(_,el,e)=>{e.preventDefault();const f=()=>{const c=document.getElementById('catalog');c&&c.scrollIntoView({behavior:'smooth'})};if(route()!=='inicio'){location.hash='inicio';setTimeout(f,80)}else f()},
+regTab:(_,el)=>{ui.reg=el.dataset.v==='1';render()},open:id=>modal('detail',+id),close,bg:(_,el,e)=>{if(e.target===el)close()},support:()=>modal('support'),
+copySupport:()=>{const n=S.cfg.support_whatsapp;try{navigator.clipboard.writeText(n).then(()=>toast('Número copiado'),()=>toast('Número: '+n))}catch(e){toast('Número: '+n)}},
+logout:async()=>{await sb.auth.signOut();S.user=null;ui.conv=null;close();await load();go('inicio');toast('Sesión cerrada')},
+fav:async id=>{if(!need())return;id=+id;try{if(S.favs.includes(id)){await sb.from('favorites').delete().eq('listing_id',id).eq('user_id',S.user.id);S.favs=S.favs.filter(x=>x!==id)}else{await sb.from('favorites').insert({user_id:S.user.id,listing_id:id});S.favs.push(id);toast('Guardada en favoritos')}render()}catch(e){toast(errMsg(e))}},
+chatL:async id=>{if(!need())return;const c=await rpc('get_or_create_conversation',{p_listing:+id});if(c){close();ui.conv=c;go('mensajes')}},
+offer:id=>{if(!need())return;modal('offer',+id)},
+buy:async(id,el)=>{if(!need())return;const l=Lst(+id);if(!el.dataset.ok)return modal('confirm',+id,{text:'¿Comprar "'+esc(l.title)+'" por '+fmt(Number(l.price_cop)+buyerFee())+' (incluye comisión)?',action:'buy'});close();const o=await rpc('create_order',{p_listing:+id});if(o){const ord=S.orders.find(x=>x.id==o);if(ord){ui.conv=ord.conversation_id;go('mensajes');setTimeout(()=>modal('pay',ord.id),80)}}},
+openConv:id=>{if(!id)return;close();ui.conv=+id;go('mensajes')},closeConv:()=>{ui.conv=null;render()},
+pay:id=>modal('pay',+id),deliver:id=>modal('deliver',+id),dispute:id=>modal('dispute',+id),
+showCred:async id=>{const{data,error}=await sb.from('order_secrets').select('*').eq('order_id',+id).maybeSingle();if(error||!data)return toast('Aún no hay datos de acceso');modal('x',0,{html:`<div class="row"><h2>Datos de acceso</h2>${X}</div><div class="cred">Usuario: ${esc(data.account_user)}<br>Contraseña: ${esc(data.account_pass)}${data.note?'<br><br>'+esc(data.note):''}</div><div class="warn">Cambia el correo y la contraseña ya mismo. Luego confirma en el chat que todo está bien.</div><button class="btn full" data-a="close">Entendido</button>`})},
+proof:async id=>{const o=S.orders.find(x=>x.id==+id);const{data}=await sb.storage.from('proofs').createSignedUrl(o.proof_path,300);modal('x',0,{html:`<div class="row"><h2>Comprobante P${o.id}</h2>${X}</div>${data?`<img src="${esc(data.signedUrl)}" alt="Comprobante" style="width:100%;border-radius:12px">`:'<div class="empty">No se pudo cargar.</div>'}<div class="muted">Total esperado: ${fmt(Number(o.price_cop)+Number(o.buyer_fee_cop))}</div>`})},
+confirm:async(id,el)=>{if(!el.dataset.ok)return modal('confirm',+id,{text:'¿Ya cambiaste el correo y la contraseña, y la cuenta funciona bien?',action:'confirm'});close();await rpc('buyer_confirm',{p_order:+id},'¡Listo! Gracias por confirmar')},
+reqAdmin:async()=>{await rpc('request_admin',{p_conv:ui.conv},'Listo, avisamos al intermediario')},
+joinConv:async id=>{const c=S.convs.find(x=>x.id===+id);if(c&&!c.admin_joined)await rpc('admin_join',{p_conv:+id});close();ui.conv=+id;go('mensajes')},
+adminOrder:()=>modal('adminOrder',ui.conv),
+offTab:(_,el)=>{ui.offTab=el.dataset.v;render()},
+acceptOffer:id=>rpc('respond_offer',{p_offer:+id,p_accept:true},'Oferta aceptada. Se creó el pedido'),rejectOffer:id=>rpc('respond_offer',{p_offer:+id,p_accept:false}),
+delL:async(id,el)=>{if(!el.dataset.ok)return modal('confirm',+id,{text:'¿Borrar esta publicación?',action:'delL'});close();const{error}=await sb.from('listings').delete().eq('id',+id);if(error)toast(errMsg(error));await load();render()},
+rmPhoto:(_,el)=>{ui.photos.splice(+el.dataset.i,1);render()},
+adm:(_,el,e)=>{ui.adminTab=el.dataset.v;if(route()!=='admin'){e.preventDefault&&e.preventDefault();ui.conv=null;go('admin')}else render()},
+approve:id=>{close();return rpc('admin_set_listing',{p_listing:+id,p_status:'aprobada'},'Publicación aprobada')},reject:id=>{close();return rpc('admin_set_listing',{p_listing:+id,p_status:'rechazada'},'Publicación retirada')},
+payOk:id=>rpc('admin_confirm_payment',{p_order:+id},'Pago confirmado'),payNo:id=>rpc('admin_reject_payment',{p_order:+id}),
+release:async(id,el)=>{const o=S.orders.find(x=>x.id==+id);if(!el.dataset.ok)return modal('confirm',+id,{text:'¿Ya le enviaste '+fmt(o.price_cop-o.seller_fee_cop)+' (precio menos comisión de vendedor) a '+esc(U(o.seller_id).name)+'?',action:'release'});close();await rpc('admin_release',{p_order:+id},'Trato completado. Ganaste: '+fmt(Number(o.buyer_fee_cop)+Number(o.seller_fee_cop)))},
+refund:async(id,el)=>{const o=S.orders.find(x=>x.id==+id);if(!el.dataset.ok)return modal('confirm',+id,{text:'¿Ya reembolsaste '+fmt(Number(o.price_cop)+Number(o.buyer_fee_cop))+' al comprador?',action:'refund'});close();await rpc('admin_refund',{p_order:+id})},
+toggleVer:id=>{const x=U(id);return rpc('admin_set_user',{p_user:id,p_verified:!x.verified,p_blocked:x.blocked})},
+toggleBlock:async id=>{const x=U(id);close();await rpc('admin_set_user',{p_user:id,p_verified:x.verified,p_blocked:!x.blocked},x.blocked?'Usuario desbloqueado':'Usuario bloqueado')},
+strikes:async id=>{const{data}=await sb.from('strike_log').select('*').eq('user_id',id).order('created_at',{ascending:false});const x=U(id);modal('x',0,{html:`<div class="row"><h2>Intentos de ${esc(x.name)}</h2>${X}</div><div class="muted">Mensajes bloqueados por tener datos de contacto. Solo tú los ves.</div><div class="list">${(data||[]).map(k=>`<div class="box"><div class="muted" style="font-size:11px">${ago(k.created_at)}</div><div style="font-size:13px;margin-top:4px;word-break:break-word">${esc(k.body)}</div>${k.conversation_id?`<button class="btn ghost sm" style="margin-top:8px" data-a="joinConv" data-id="${k.conversation_id}">Ver chat</button>`:''}</div>`).join('')}</div><button class="btn ${x.blocked?'grn':'dang'} full" data-a="toggleBlock" data-id="${x.id}">${x.blocked?'Desbloquear y borrar advertencias':'Bloquear ahora'}</button>`})}
+};
+const F={
+login:async fd=>{ui.busy=true;const{error}=await sb.auth.signInWithPassword({email:fd.get('email').trim(),password:fd.get('pass')});ui.busy=false;if(error)return toast(errMsg(error));await afterAuth();toast('¡Bienvenido!');go(isAdmin()?'admin':'inicio')},
+register:async fd=>{const{data,error}=await sb.auth.signUp({email:fd.get('email').trim(),password:fd.get('pass'),options:{data:{name:fd.get('name').trim(),country:fd.get('country')}}});if(error)return toast(errMsg(error));if(!data.session)return toast('Revisa tu correo para confirmar la cuenta');await afterAuth();ui.reg=false;toast('Cuenta creada. ¡Bienvenido!');go('inicio')},
+sell:async fd=>{if(!need())return;if(hasContact(fd.get('title')+' '+fd.get('desc')))return toast('Quita teléfonos, redes, correos o enlaces del título y la descripción');
+const row={seller_id:S.user.id,title:fd.get('title').trim(),price_cop:Math.round(toCOP(fd.get('price'),fd.get('pcur'))),kind:fd.get('kind'),region:fd.get('region'),level:+fd.get('level'),passes:+fd.get('passes')||0,evo:+fd.get('evo')||0,linked:fd.get('linked'),rank:fd.get('rank'),description:fd.get('desc')||'',photos:ui.photos.map(p=>p.url),accepts_offers:!!fd.get('offers')};
+const{error}=await sb.from('listings').insert(row);if(error)return toast(errMsg(error));ui.photos=[];toast('Publicación enviada a revisión. El dueño debe aprobarla.');await load();go('publicaciones')},
+offer:async(fd,f)=>{const cop=Math.round(toCOP(fd.get('amt'),cur()));close();await rpc('make_offer',{p_listing:+f.dataset.id,p_price:cop},'Oferta enviada al vendedor')},
+pay:async(fd,f)=>{if(!ui.proof)return toast('Sube la foto del comprobante');try{toast('Subiendo comprobante…');const p=await upload('proofs',ui.proof);ui.proof=null;close();await rpc('submit_proof',{p_order:+f.dataset.id,p_path:p},'Comprobante enviado')}catch(e){toast(errMsg(e))}},
+deliver:async(fd,f)=>{close();await rpc('deliver',{p_order:+f.dataset.id,p_user:fd.get('user'),p_pass:fd.get('pass'),p_note:fd.get('note')||''},'Datos entregados')},
+dispute:async(fd,f)=>{close();await rpc('open_dispute',{p_order:+f.dataset.id,p_text:fd.get('why')+'. '+fd.get('txt')})},
+adminOrder:async(fd,f)=>{const c=S.convs.find(x=>x.id==+f.dataset.id);const cop=Math.round(toCOP(fd.get('amt'),cur()));close();const o=await rpc('admin_create_order',{p_conv:c.id,p_price:cop},'Pedido creado')},
+msg:async fd=>{const t=fd.get('t').trim();if(!t||ui.busy)return;ui.busy=true;const i=document.getElementById('msgIn');if(i)i.value='';try{const{data,error}=await sb.rpc('send_message',{p_conv:ui.conv,p_body:t});if(error)throw error;if(data==='blocked')toast('Tu cuenta fue bloqueada por compartir datos de contacto');else if(String(data).startsWith('strike'))toast('Mensaje bloqueado. Advertencia '+data.split(':')[1]+' de '+S.cfg.strike_limit)}catch(e){toast(errMsg(e))}ui.busy=false;await load();render();window.scrollTo(0,document.body.scrollHeight)},
+cfg:async fd=>{const row={};['buyer_fee_usd','seller_fee_usd','cop_per_usd','cop_per_mxn','strike_limit'].forEach(k=>row[k]=+fd.get(k));['support_whatsapp','pay_co','pay_mx','pay_us'].forEach(k=>row[k]=fd.get(k));const{error}=await sb.from('settings').update(row).eq('id',1);if(error)return toast(errMsg(error));toast('Ajustes guardados');await load();render()}
+};
+async function afterAuth(){const{data}=await sb.auth.getSession();S.user=data.session?data.session.user:null;try{seen=JSON.parse(localStorage.getItem(seenKey())||'{}')}catch(e){seen={}}await load();render()}
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const a=A[el.dataset.a];if(!a)return;if(el.tagName==='BUTTON')e.preventDefault();a(el.dataset.id,el,e)});
+document.addEventListener('submit',e=>{const f=e.target.closest('form[data-f]');if(!f)return;e.preventDefault();const h=F[f.dataset.f];if(h)h(new FormData(f),f)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ui.modal)close()});
+window.addEventListener('hashchange',()=>{if(route()!=='mensajes')ui.conv=null;ui.modal=null;render()});
+(async function init(){render();await afterAuth();listen();sb.auth.onAuthStateChange(async(ev)=>{if(ev==='SIGNED_OUT'){S.user=null}});
+})();
+})();
+
+</script></body></html>
